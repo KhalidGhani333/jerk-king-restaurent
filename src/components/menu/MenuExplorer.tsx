@@ -20,7 +20,7 @@ function LocationGate({ onSelect }: { onSelect: (id: string) => void }) {
     <div>
       <section className="relative flex min-h-[52vh] flex-col justify-end overflow-hidden bg-ink text-cream sm:min-h-[60vh]">
         <Photo
-          photo={photos.grillingInProgress}
+          photo={photos.menuGateHero}
           priority
           overlay="full"
           className="absolute inset-0 h-full w-full"
@@ -47,7 +47,7 @@ function LocationGate({ onSelect }: { onSelect: (id: string) => void }) {
                 className="group flex w-full items-center gap-4 border border-charcoal/15 bg-white/40 p-4 text-left transition hover:border-green hover:bg-green/5"
               >
                 <Photo
-                  photo={locationExteriorPhoto}
+                  photo={locationExteriorPhoto(loc.id)}
                   zoomOnHover
                   className="group aspect-square w-16 shrink-0"
                   sizes="64px"

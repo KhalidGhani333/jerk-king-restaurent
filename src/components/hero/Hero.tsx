@@ -64,7 +64,7 @@ export function Hero() {
           className="block whitespace-nowrap text-center font-display font-extrabold uppercase leading-none text-transparent"
           style={{
             fontSize: "clamp(6rem, 16vw, 15rem)",
-            WebkitTextStroke: "1px rgba(247,241,230,0.06)",
+            WebkitTextStroke: "4px rgba(255, 255, 255, 0.06)",
           }}
         >
           Jerk King

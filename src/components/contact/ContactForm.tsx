@@ -15,7 +15,7 @@ export function ContactForm({ presetSubject }: { presetSubject: string }) {
           Message sent
         </p>
         <p className="mt-3 font-body text-sm text-charcoal/60">
-          This is a frontend demo — no message was actually sent.
+          This is a frontend demo - no message was actually sent.
         </p>
       </div>
     );

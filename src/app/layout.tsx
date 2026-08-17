@@ -7,7 +7,6 @@ import { Footer } from "@/components/footer/Footer";
 import { OrderingProvider } from "@/components/ordering/OrderingContext";
 import { OrderModal } from "@/components/ordering/OrderModal";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -39,13 +38,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${bricolage.variable} ${instrument.variable} ${martian.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-cream text-charcoal antialiased">
+      <body
+        className="flex min-h-full flex-col bg-cream text-charcoal antialiased"
+        suppressHydrationWarning
+      >
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
         <OrderingProvider>
           <ScrollProgress />
-          <CustomCursor />
           <Header />
           <main id="main" className="flex-1 pb-16 lg:pb-0">
             {children}

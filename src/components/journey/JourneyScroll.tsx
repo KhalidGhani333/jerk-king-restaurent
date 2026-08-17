@@ -23,14 +23,14 @@ function ChapterVisual({ chapter, index }: { chapter: JourneyChapter; index: num
   const footprint = chapterFootprint(chapter);
   if (footprint) {
     return (
-      <LocationMap locations={footprint} className="aspect-[4/3] w-full max-w-md lg:hidden" />
+      <LocationMap locations={footprint} className="aspect-[4/3] w-2/3 max-w-[220px] sm:max-w-xs lg:hidden" />
     );
   }
   return (
     <Photo
       photo={journeyChapterPhoto(index)}
-      className="mt-6 aspect-[4/3] w-full max-w-md lg:hidden"
-      sizes="90vw"
+      className="mt-6 aspect-[4/3] w-2/3 max-w-[220px] sm:max-w-xs lg:hidden"
+      sizes="(min-width: 640px) 320px, 220px"
     />
   );
 }

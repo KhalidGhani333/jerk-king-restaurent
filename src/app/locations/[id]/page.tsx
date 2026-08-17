@@ -5,6 +5,7 @@ import { getMenuItemById } from "@/data/menu";
 import { reviews } from "@/data/reviews";
 import { pad2 } from "@/lib/utils";
 import { Photo } from "@/components/ui/Photo";
+import { Initial } from "@/components/ui/Initial";
 import { Kicker } from "@/components/ui/Kicker";
 import { StarRating } from "@/components/ui/StarRating";
 import { LocationHeroActions } from "@/components/locations/LocationHeroActions";
@@ -61,7 +62,7 @@ export default async function LocationDetailPage({
     <div>
       <section className="relative flex min-h-[70vh] flex-col justify-end overflow-hidden bg-ink text-cream">
         <Photo
-          photo={locationExteriorPhoto}
+          photo={locationExteriorPhoto(location.id)}
           priority
           className="absolute inset-0 h-full w-full"
           sizes="100vw"
@@ -191,7 +192,7 @@ export default async function LocationDetailPage({
                     &ldquo;{review.quote}&rdquo;
                   </blockquote>
                   <figcaption className="mt-4 flex items-center gap-3">
-                    <Photo photo={review.photo} className="h-9 w-9 shrink-0" sizes="36px" />
+                    <Initial name={review.name} className="h-9 w-9 text-sm" />
                     <span className="font-mono text-xs uppercase tracking-[0.1em] text-charcoal/50">
                       {review.name} - {review.locationCity}
                     </span>

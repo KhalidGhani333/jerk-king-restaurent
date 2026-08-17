@@ -17,28 +17,28 @@ const DISHES = [
       "Slow-charred over an open flame with our signature pimento-scotch bonnet marinade, rested and hand-chopped to order.",
     spiceLevel: 2 as SpiceLevelType,
     dominant: true,
-    photo: photos.grillingInProgress,
+    photo: photos.showcaseGrilling,
   },
   {
     id: "oxtail",
     name: "Oxtail",
     description: "Fall-off-the-bone, braised low in a rich butter-bean gravy.",
     spiceLevel: 1 as SpiceLevelType,
-    photo: photos.stewBowl,
+    photo: photos.showcaseStew,
   },
   {
     id: "curry-goat",
     name: "Curry Goat",
     description: "Bone-in goat simmered in island curry until deeply tender.",
     spiceLevel: 2 as SpiceLevelType,
-    photo: photos.platedDish,
+    photo: photos.showcasePlated,
   },
   {
     id: "roti-chicken",
     name: "Caribbean Roti",
     description: "Curried filling hand-folded into fresh roti skin, daily.",
     spiceLevel: 2 as SpiceLevelType,
-    photo: photos.flatbread,
+    photo: photos.showcaseFlatbread,
   },
 ];
 
@@ -53,7 +53,6 @@ function DishCard({
 
   return (
     <article
-      data-cursor="Explore"
       className={cn(
         "group relative flex flex-col justify-end overflow-hidden focus-within:outline-none",
         dish.dominant ? "min-h-[420px] sm:min-h-[480px]" : "min-h-[300px]",

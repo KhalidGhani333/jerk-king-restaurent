@@ -29,7 +29,7 @@ export function SocialGrid() {
       <div className="edge mt-8 grid grid-cols-2 gap-3 sm:mt-10 lg:auto-rows-[160px] lg:grid-cols-4">
         {socialPosts.map((post, i) => (
           <Reveal key={post.caption} delay={i * 0.04} className={cn("group", SPANS[i % SPANS.length])}>
-            <a href="#" data-cursor="View" className="relative block h-full w-full overflow-hidden">
+            <a href="#" className="relative block h-full w-full overflow-hidden">
               <Photo
                 photo={post.photo}
                 zoomOnHover

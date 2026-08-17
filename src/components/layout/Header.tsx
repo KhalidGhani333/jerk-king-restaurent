@@ -54,7 +54,7 @@ export function Header() {
       )}
     >
       <div className="edge flex h-16 items-center justify-between sm:h-20">
-        <Link href="/" className="shrink-0" aria-label="Jerk King — Home">
+        <Link href="/" className="shrink-0" aria-label="Jerk King - Home">
           <Image
             src="/logo.png"
             alt="Jerk King"

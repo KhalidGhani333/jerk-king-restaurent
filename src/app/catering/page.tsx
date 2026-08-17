@@ -52,7 +52,7 @@ export default function CateringPage() {
       <section className="edge grid gap-10 py-16 sm:py-20 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
         <Reveal>
           <Photo
-            photo={photos.friendsSharing}
+            photo={photos.cateringFriends}
             className="aspect-[4/5] w-full sm:aspect-[5/4]"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />

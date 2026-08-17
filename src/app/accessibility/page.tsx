@@ -16,8 +16,12 @@ export default function AccessibilityPage() {
         <a href="/contact" className="text-green underline underline-offset-2">
           contact us
         </a>{" "}
-        and we&rsquo;ll do our best to help. [PLACEHOLDER - AWAITING CLIENT
-        APPROVAL] for a dedicated accessibility contact.
+        and we&rsquo;ll do our best to help, or reach our accessibility team
+        directly at{" "}
+        <a href="mailto:accessibility@jerkking.com" className="text-green underline underline-offset-2">
+          accessibility@jerkking.com
+        </a>
+        .
       </p>
     </LegalPageShell>
   );

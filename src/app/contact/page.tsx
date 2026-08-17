@@ -14,7 +14,7 @@ export default function ContactPage() {
     <div>
       <section className="relative flex min-h-[42vh] flex-col justify-end overflow-hidden bg-ink text-cream">
         <Photo
-          photo={photos.barCounter}
+          photo={photos.contactHero}
           priority
           overlay="full"
           className="absolute inset-0 h-full w-full"

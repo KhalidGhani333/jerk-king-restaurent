@@ -11,9 +11,9 @@ export default function NutritionPage() {
         <a href="/menu" className="text-green underline underline-offset-2">
           menu
         </a>{" "}
-        (Vegetarian, Vegan, Gluten-Free, Dairy-Free) are a general guide.
-        [PLACEHOLDER - AWAITING CLIENT APPROVAL] for full nutritional
-        information and allergen statements.
+        (Vegetarian, Vegan, Gluten-Free, Dairy-Free) are a general guide. A
+        full nutritional breakdown by item and location is being finalized
+        with our kitchen team and will be published here.
       </p>
       <p className="mt-4">
         Our kitchens handle wheat, dairy, soy and shellfish. Please speak to

@@ -34,7 +34,7 @@ export function LocationCard({
       )}
     >
       <Photo
-        photo={locationExteriorPhoto}
+        photo={locationExteriorPhoto(location.id)}
         zoomOnHover
         className="hidden aspect-square w-24 shrink-0 sm:block sm:w-28"
         sizes="112px"

@@ -9,11 +9,11 @@ export function FranchiseSection() {
   return (
     <section className="relative overflow-hidden bg-ink py-24 text-cream sm:py-32">
       <Photo
-        photo={photos.crowdCelebration}
-        className="absolute inset-0 h-full w-full opacity-40"
+        photo={photos.growthCrowd}
+        className="absolute inset-0 h-full w-full opacity-75"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/85 to-ink/60" />
+      <div className="absolute inset-0 bg-ink/55" />
 
       <div className="edge relative">
         <Reveal>

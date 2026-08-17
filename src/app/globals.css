@@ -44,7 +44,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,7 +65,7 @@ body {
   background: var(--color-cream);
   color: var(--color-charcoal);
   font-family: var(--font-body);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {

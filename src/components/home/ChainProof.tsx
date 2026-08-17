@@ -49,27 +49,20 @@ export function ChainProof() {
   const hubY = points.reduce((s, p) => s + p.y, 0) / points.length;
 
   return (
-    <section className="relative overflow-hidden bg-charcoal text-cream">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -left-10 top-1/2 -translate-y-1/2 font-display text-[28vw] font-extrabold uppercase leading-none text-cream/[0.03]"
-      >
-        08
-      </span>
-
+    <section className="relative overflow-hidden bg-cream text-charcoal">
       <div className="edge relative grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
         <div>
-          <Kicker index="02" label="The Chain" light />
+          <Kicker index="02" label="The Chain" />
           <div className="mt-8 flex flex-col gap-6 sm:gap-8">
             {STATS.map((stat, i) => (
               <Reveal key={stat.label} delay={i * 0.08}>
-                <div className="flex items-baseline gap-5 border-b border-cream/10 pb-6 last:border-b-0">
+                <div className="flex items-baseline gap-5 border-b border-charcoal/10 pb-6 last:border-b-0">
                   <CountUpNumber
                     value={stat.value}
                     delay={0.15 + i * 0.12}
-                    className="font-display text-[clamp(3.5rem,10vw,7rem)] font-extrabold leading-none text-cream"
+                    className="font-display text-[clamp(3.5rem,10vw,7rem)] font-extrabold leading-none text-charcoal"
                   />
-                  <span className="font-mono text-sm uppercase tracking-[0.16em] text-cream/50 sm:text-base">
+                  <span className="font-mono text-sm uppercase tracking-[0.16em] text-charcoal/50 sm:text-base">
                     {stat.label}
                   </span>
                 </div>
@@ -77,7 +70,7 @@ export function ChainProof() {
             ))}
           </div>
           <Reveal delay={0.3}>
-            <p className="mt-8 max-w-md font-body text-sm leading-relaxed text-cream/55 sm:text-base">
+            <p className="mt-8 max-w-md font-body text-sm leading-relaxed text-charcoal/60 sm:text-base">
               Eight restaurants, one standard. Every Jerk King runs the same
               charcoal grill, the same recipes and the same commitment to
               authentic Caribbean flavour - from Toronto to Miami.
@@ -86,7 +79,7 @@ export function ChainProof() {
         </div>
 
         <Reveal delay={0.15}>
-          <div className="relative aspect-[4/5] w-full max-w-md justify-self-center border border-cream/10 bg-ink/40 sm:aspect-[5/4] lg:justify-self-end">
+          <div className="relative aspect-[4/5] w-full max-w-xl justify-self-center border border-charcoal/10 bg-ink sm:aspect-[5/4] lg:justify-self-end">
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"

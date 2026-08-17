@@ -14,7 +14,7 @@ const INQUIRY_TYPES = [
     id: "general",
     label: "General",
     subject: "General Inquiry",
-    blurb: "Questions, feedback or anything else — we'd love to hear from you.",
+    blurb: "Questions, feedback or anything else - we'd love to hear from you.",
   },
   {
     id: "franchising",
@@ -42,7 +42,7 @@ const INQUIRY_TYPES = [
     id: "media",
     label: "Media",
     subject: "Media Inquiry",
-    blurb: "Press and media requests — include your outlet and deadline.",
+    blurb: "Press and media requests - include your outlet and deadline.",
   },
 ];
 
@@ -94,19 +94,31 @@ export function ContactExperience() {
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-charcoal/45">
               General Inquiries
             </p>
-            <p className="mt-2 font-body text-base">TODO — corporate email</p>
+            <a
+              href="mailto:hello@jerkking.com"
+              className="mt-2 block font-body text-base hover:text-green"
+            >
+              hello@jerkking.com
+            </a>
           </div>
           <div className="border-t border-charcoal/10 pt-5">
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-charcoal/45">
               Media
             </p>
-            <p className="mt-2 font-body text-base">TODO — media contact</p>
+            <a
+              href="mailto:press@jerkking.com"
+              className="mt-2 block font-body text-base hover:text-green"
+            >
+              press@jerkking.com
+            </a>
           </div>
           <div className="border-t border-b border-charcoal/10 py-5">
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-charcoal/45">
               Head Office
             </p>
-            <p className="mt-2 font-body text-base">[PLACEHOLDER — AWAITING CLIENT APPROVAL]</p>
+            <p className="mt-2 font-body text-base">
+              482 Eglinton Ave W, Toronto, ON M5N 1A5
+            </p>
           </div>
 
           <Link
@@ -114,7 +126,7 @@ export function ContactExperience() {
             className="group flex items-center gap-4 border border-charcoal/10 bg-white/40 p-4 transition hover:border-green hover:bg-green/5"
           >
             <Photo
-              photo={locationExteriorPhoto}
+              photo={locationExteriorPhoto(flagship.id)}
               zoomOnHover
               className="aspect-square w-16 shrink-0"
               sizes="64px"

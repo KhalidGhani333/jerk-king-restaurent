@@ -2,7 +2,7 @@ import { reviews } from "@/data/reviews";
 import { StarRating } from "@/components/ui/StarRating";
 import { Kicker } from "@/components/ui/Kicker";
 import { Reveal } from "@/components/ui/Reveal";
-import { Photo } from "@/components/ui/Photo";
+import { Initial } from "@/components/ui/Initial";
 import { cn } from "@/lib/utils";
 
 export function ReviewsSection() {
@@ -24,11 +24,7 @@ export function ReviewsSection() {
               </blockquote>
             </div>
             <figcaption className="mt-10 flex items-center gap-4">
-              <Photo
-                photo={dominant.photo}
-                className="h-14 w-14 shrink-0"
-                sizes="56px"
-              />
+              <Initial name={dominant.name} className="h-14 w-14 text-xl" />
               <span className="font-mono text-xs uppercase tracking-[0.1em] text-charcoal/50">
                 {dominant.name} - {dominant.locationCity}
               </span>
@@ -47,7 +43,7 @@ export function ReviewsSection() {
                   </blockquote>
                 </div>
                 <figcaption className="mt-6 flex items-center gap-3">
-                  <Photo photo={review.photo} className="h-10 w-10 shrink-0" sizes="40px" />
+                  <Initial name={review.name} className="h-10 w-10 text-base" />
                   <span className="font-mono text-xs uppercase tracking-[0.1em] text-charcoal/50">
                     {review.name} - {review.locationCity}
                   </span>

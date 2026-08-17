@@ -2,12 +2,25 @@
 
 import { useState } from "react";
 import { locations } from "@/data/locations";
+import { cn } from "@/lib/utils";
 
 const inputClasses =
   "w-full border border-charcoal/20 bg-white/50 px-4 py-3.5 font-body text-sm outline-none placeholder:text-charcoal/40 focus-visible:border-gold";
 
+const OCCASIONS = [
+  "Office Lunch",
+  "Family Gathering",
+  "Birthday",
+  "Wedding",
+  "School / Community Event",
+  "Other",
+];
+
+const BUDGET_RANGES = ["Under $200", "$200 – $500", "$500 – $1,000", "$1,000+"];
+
 export function CateringForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [fulfillment, setFulfillment] = useState<"pickup" | "delivery">("pickup");
 
   if (submitted) {
     return (
@@ -64,12 +77,71 @@ export function CateringForm() {
           ))}
         </select>
       </div>
+      <div className="sm:col-span-1">
+        <label htmlFor="occasion" className="sr-only">Occasion</label>
+        <select id="occasion" required defaultValue="" className={inputClasses}>
+          <option value="" disabled>
+            Occasion
+          </option>
+          {OCCASIONS.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="sm:col-span-1">
+        <label htmlFor="budget" className="sr-only">Budget range</label>
+        <select id="budget" defaultValue="" className={inputClasses}>
+          <option value="" disabled>
+            Budget range
+          </option>
+          {BUDGET_RANGES.map((b) => (
+            <option key={b} value={b}>
+              {b}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="sm:col-span-2">
+        <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.1em] text-charcoal/45">
+          Pickup or delivery
+        </span>
+        <div className="grid grid-cols-2 gap-3">
+          {(["pickup", "delivery"] as const).map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setFulfillment(f)}
+              className={cn(
+                "border px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] transition",
+                fulfillment === f
+                  ? "border-charcoal bg-charcoal text-cream"
+                  : "border-charcoal/20 text-charcoal/70 hover:border-charcoal"
+              )}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="sm:col-span-2">
+        <label htmlFor="menu-interest" className="sr-only">Menu interest</label>
+        <input
+          id="menu-interest"
+          placeholder="Menu interest (e.g. Mixed Grill Tray, vegetarian options)"
+          className={inputClasses}
+        />
+      </div>
+
       <div className="sm:col-span-2">
         <label htmlFor="message" className="sr-only">Tell us about your event</label>
         <textarea
           id="message"
           rows={4}
-          placeholder="Tell us about your event"
+          placeholder="Anything else we should know?"
           className={inputClasses}
         />
       </div>

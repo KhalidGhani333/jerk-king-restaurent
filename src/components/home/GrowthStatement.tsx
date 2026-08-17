@@ -1,75 +1,73 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Kicker } from "@/components/ui/Kicker";
 import { photos } from "@/lib/images";
 
-export function GrowthStatement() {
-  const reduceMotion = useReducedMotion();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
+const CARDS = [
+  {
+    tag: "The Origin",
+    heading: "Born in Toronto.",
+    photo: photos.growthStorefront,
+    large: true,
+  },
+  {
+    tag: "The Growth",
+    heading: "Growing across North America.",
+    photo: photos.franchiseCrowd,
+  },
+  {
+    tag: "The Flavour",
+    heading: "Rooted in Caribbean flavour.",
+    photo: photos.growthFire,
+  },
+];
 
-  const y1 = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [-30, 30]);
-  const y2 = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [40, -40]);
-  const y3 = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [-20, 20]);
+function StoryCard({
+  card,
+  className,
+}: {
+  card: (typeof CARDS)[number];
+  className?: string;
+}) {
+  return (
+    <article className={`group relative overflow-hidden ${className ?? ""}`}>
+      <Photo
+        photo={card.photo}
+        zoomOnHover
+        overlay="bottom"
+        className="absolute inset-0 h-full w-full"
+        sizes="(min-width: 1024px) 45vw, 90vw"
+      />
+      <div className="relative flex h-full flex-col justify-end p-4 sm:p-5">
+        <span className="w-fit rounded-[4px] bg-gold px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink">
+          {card.tag}
+        </span>
+        <h3 className="mt-3 max-w-[16ch] font-display text-xl font-extrabold uppercase leading-[0.95] tracking-tight text-cream sm:text-2xl">
+          {card.heading}
+        </h3>
+      </div>
+    </article>
+  );
+}
+
+export function GrowthStatement() {
+  const [large, ...rest] = CARDS;
 
   return (
-    <section className="overflow-hidden bg-cream py-24 sm:py-32">
+    <section className="bg-cream py-16 sm:py-20">
       <div className="edge">
         <Kicker index="05" label="Where We Come From" />
       </div>
 
-      <div ref={containerRef} className="edge relative mt-12 sm:mt-16">
-        <h2 className="relative z-10 font-display font-extrabold uppercase leading-[0.9] tracking-tight">
-          <Reveal as="span" className="block text-[clamp(2.25rem,7vw,5rem)]">
-            Born in Toronto.
+      <div className="edge mt-8 grid grid-cols-1 gap-3 sm:mt-10 lg:grid-cols-2 lg:grid-rows-2">
+        <Reveal className="lg:row-span-2">
+          <StoryCard card={large} className="aspect-[4/3] lg:aspect-auto lg:h-full" />
+        </Reveal>
+        {rest.map((card, i) => (
+          <Reveal key={card.heading} delay={(i + 1) * 0.08}>
+            <StoryCard card={card} className="aspect-[16/9] lg:h-full" />
           </Reveal>
-          <Reveal as="span" delay={0.1} className="block text-right text-[clamp(2.25rem,7vw,5rem)]">
-            Growing across North America.
-          </Reveal>
-          <Reveal
-            as="span"
-            delay={0.2}
-            className="block text-[clamp(2.25rem,7vw,5rem)] text-ember"
-          >
-            Rooted in Caribbean flavour.
-          </Reveal>
-        </h2>
-
-        {/* Desktop: images overlap the typography */}
-        <motion.div
-          style={{ y: y1 }}
-          className="pointer-events-none absolute -top-10 right-0 hidden w-[34%] shadow-[0_30px_60px_-20px_rgba(10,8,7,0.4)] sm:block"
-        >
-          <Photo photo={photos.storefrontNight} className="aspect-[4/3] w-full border-4 border-cream" sizes="34vw" />
-        </motion.div>
-        <motion.div
-          style={{ y: y2 }}
-          className="pointer-events-none absolute left-0 top-[42%] hidden w-[26%] shadow-[0_30px_60px_-20px_rgba(10,8,7,0.4)] sm:block"
-        >
-          <Photo photo={photos.crowdCelebration} className="aspect-[3/4] w-full border-4 border-cream" sizes="26vw" />
-        </motion.div>
-        <motion.div
-          style={{ y: y3 }}
-          className="pointer-events-none absolute -bottom-16 right-[6%] hidden w-[30%] shadow-[0_30px_60px_-20px_rgba(10,8,7,0.4)] sm:block"
-        >
-          <Photo photo={photos.charcoalFire} className="aspect-[4/3] w-full border-4 border-cream" sizes="30vw" />
-        </motion.div>
-
-        <div className="mt-24 h-4 sm:h-32" />
-
-        {/* Mobile: dedicated simpler stacked composition */}
-        <div className="mt-8 grid grid-cols-3 gap-3 sm:hidden">
-          <Photo photo={photos.storefrontNight} className="aspect-[3/4] w-full" sizes="33vw" />
-          <Photo photo={photos.crowdCelebration} className="aspect-[3/4] w-full" sizes="33vw" />
-          <Photo photo={photos.charcoalFire} className="aspect-[3/4] w-full" sizes="33vw" />
-        </div>
+        ))}
       </div>
     </section>
   );

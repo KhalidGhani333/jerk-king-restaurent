@@ -283,6 +283,27 @@ export const menuItems: MenuItem[] = [
     dietary: ["Vegetarian", "Vegan", "Gluten-Free"],
     available: true,
   },
+  {
+    id: "patty-beef",
+    categoryId: "sides",
+    name: "Jamaican Beef Patty",
+    description: "Flaky turmeric pastry filled with spiced ground beef, baked to order.",
+    price: 4.99,
+    spiceLevel: 1,
+    dietary: [],
+    available: true,
+    featured: true,
+  },
+  {
+    id: "patty-veg",
+    categoryId: "sides",
+    name: "Jamaican Vegetable Patty",
+    description: "Flaky turmeric pastry filled with spiced callaloo and vegetables.",
+    price: 4.99,
+    spiceLevel: 1,
+    dietary: ["Vegetarian", "Vegan"],
+    available: true,
+  },
   // Desserts
   {
     id: "rum-cake",

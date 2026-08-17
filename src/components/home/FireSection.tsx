@@ -21,34 +21,43 @@ export function FireSection() {
     offset: ["start start", "end end"],
   });
 
-  const opacityStage0 = useTransform(scrollYProgress, [0, 0.32, 0.46], [1, 1, 0]);
+  const opacityStage0 = useTransform(scrollYProgress, [0, 0.3, 0.36], [1, 1, 0]);
   const opacityStage1 = useTransform(
     scrollYProgress,
-    [0.28, 0.42, 0.6, 0.74],
+    [0.3, 0.36, 0.64, 0.7],
     [0, 1, 1, 0]
   );
-  const opacityStage2 = useTransform(scrollYProgress, [0.66, 0.82], [0, 1]);
+  const opacityStage2 = useTransform(scrollYProgress, [0.64, 0.7], [0, 1]);
   const stageOpacities = [opacityStage0, opacityStage1, opacityStage2];
 
-  const labelOpacity0 = useTransform(scrollYProgress, [0, 0.28, 0.34], [1, 1, 0]);
-  const labelOpacity1 = useTransform(scrollYProgress, [0.32, 0.42, 0.6, 0.68], [0, 1, 1, 0]);
-  const labelOpacity2 = useTransform(scrollYProgress, [0.66, 0.76], [0, 1]);
+  const labelOpacity0 = useTransform(scrollYProgress, [0, 0.26, 0.3], [1, 1, 0]);
+  const labelOpacity1 = useTransform(scrollYProgress, [0.3, 0.36, 0.6, 0.64], [0, 1, 1, 0]);
+  const labelOpacity2 = useTransform(scrollYProgress, [0.64, 0.68], [0, 1]);
   const labelOpacities = [labelOpacity0, labelOpacity1, labelOpacity2];
 
   if (reduceMotion) {
     return (
       <section className="relative flex min-h-[100svh] flex-col justify-center bg-ink text-cream">
-        <Photo photo={photos.heroSkewers} overlay="full" className="absolute inset-0 h-full w-full" sizes="100vw" />
+        <Photo
+          photo={photos.heroSkewers}
+          overlay="full"
+          className="absolute inset-0 h-full w-full"
+          sizes="100vw"
+        />
         <FireContent />
       </section>
     );
   }
 
   return (
-    <div ref={containerRef} className="relative bg-ink" style={{ height: "260vh" }}>
+    <div ref={containerRef} className="relative bg-ink" style={{ height: "150vh" }}>
       <section className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden text-cream">
         {STAGES.map((stage, i) => (
-          <motion.div key={stage.label} className="absolute inset-0" style={{ opacity: stageOpacities[i] }}>
+          <motion.div
+            key={stage.label}
+            className="absolute inset-0"
+            style={{ opacity: stageOpacities[i] }}
+          >
             <Photo
               photo={stage.photo}
               overlay="full"
@@ -88,7 +97,8 @@ function FireContent() {
         </h2>
         <p className="mt-6 max-w-md font-body text-base leading-relaxed text-cream/60 sm:text-lg">
           Every Jerk King runs the same charcoal line, tended by hand through
-          every service. It&rsquo;s slower than gas - that&rsquo;s the point.
+          every service. It&rsquo;s slower than gas &mdash; that&rsquo;s the
+          point.
         </p>
       </div>
 
